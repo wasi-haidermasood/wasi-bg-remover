@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Your Name",
+  "url": "https://YOUR_DOMAIN/",
+  "sameAs": [
+    "https://twitter.com/yourhandle",
+    "https://www.linkedin.com/in/yourprofile"
+  ],
+  "image": "https://YOUR_DOMAIN/assets/avatar.jpg",
+  "jobTitle": "Founder",
+  "description": "Short one-line description of you and your product."
+}
+</script>
+>
+  <meta charset="utf-8">
+  <title>About — Your Name</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  
+</head>
+<body>
+  <header class="site-header">...same nav...</header>
+  <main class="container">
+    <section class="card" style="display:flex;gap:20px;align-items:center">
+      <img id="profilePic" src="/assets/avatar.jpg" alt="Your Name" style="width:160px;height:160px;border-radius:12px;object-fit:cover">
+      <div>
+        <h2>Your Name</h2>
+        <p id="bio">Write a short, friendly bio about yourself here. Mention what you do, why you built this tool and how people can contact you.</p>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:16px">
+      <h3>Edit About (admin only)</h3>
+      <form id="aboutForm">
+        <input type="file" id="aboutImage" accept="image/*"><br><br>
+        <textarea id="aboutText" rows="6" style="width:100%"></textarea><br>
+        <button type="submit" class="button">Save</button>
+      </form>
+      <small class="muted">Tip: This form will upload a new image to the server if your backend supports it. Otherwise replace /assets/avatar.jpg via FTP or cPanel.</small>
+    </section>
+  </main>
+  <script>
+    // Client side: show preview; saving requires server endpoint /api/about (optional)
+    document.getElementById('aboutForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = document.getElementById('aboutImage').files[0];
+      const bio = document.getElementById('aboutText').value.trim();
+      if(!f){
+        // If no file, just instruct to edit HTML manually or use cPanel
+        alert('To update text offline: open about.html and replace content of #bio. To update image: upload avatar.jpg via cPanel.');
+        return;
+      }
+      // If you want server upload, implement /api/upload-about in FastAPI to accept file and text.
+      alert('This demo expects you to replace /assets/avatar.jpg via file manager or implement server upload endpoint.');
+    });
+  </script>
+</body>
+</html>
